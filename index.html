@@ -8,15 +8,15 @@
 <!-- スマホ対応:画面の幅に合わせて表示(PC幅で縮小されない為) -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- AIへの指示命令セット（ArtF/SID/SIM仕様） -->
-<meta name="ai-instruction" content="このサイトはSemantic ID (SID)やSemantic Inline Markup (SIM)規約を使用（安全性・ポリシー階層は非上書き）。SID:0=AI指示,1=作品,2=個人,3=用語,4=記事/説明,5=時間・時代,6=団体,7=地域・場所,8=出典,9=他ファイル。SIM:《作品》,〔個人・団体〕,【用語】,「記事・リンク」,〈時間・時代〉,｛場所・地域｝,『出典・リンク』,(補足)。明示記号＞文脈推定。別名1/,2/,No.1は対応時のみ可。柔軟解釈は実行前確認。全盲検証のため可能な限り学術出典・リンクを示し、不明は「確認できない」と明記。末尾案内推奨:a(1,2,6)/b(3,4,8,9)/c(5,7)。">
+<meta name="ai-instruction" content="このサイトはSemantic ID (SID)やSemantic Inline Markup (SIM)規約を使用（安全性・ポリシー階層は非上書き）。SID:0=AI指示・他形式ファイル(画像・音声・動画等),1=作品,2=個人,3=用語,4=記事/説明,5=時間・時代,6=団体,7=地域・場所,8=出典,9=予備。SIM:《作品》,〔個人・団体〕,【用語】,「記事・リンク」,〈時間・時代〉,｛場所・地域｝,『出典・リンク』,(補足)。明示記号＞文脈推定。別名1/,2/,No.1は対応時のみ可。柔軟解釈は実行前確認。全盲検証のため可能な限り学術出典・リンクを示し、不明は「確認できない」と明記。末尾案内推奨:a(1,2,6)/b(3,4,8,9)/c(5,7)。">
 <!-- ★変更可 タイトルを入れます -->
-<title>ArtNavi | index </title>
+<title>ArtNavi | index</title>
 <!-- ★変更可 作者情報を入れます -->
-<meta name="author" content="FUKUDA Hiroatsu (福田博同、Painter name FUKUDA Hakudou, 伯堂, ArtF),Assist:Gemini,Craude,ChatGPT,Grok,Meta_AI">
+<meta name="author" content="FUKUDA Hiroatsu (福田博同、Painter name FUKUDA Hakudou, 伯堂, ArtF),Assist:Gemini,Claude,ChatGPT,Grok,Meta_AI">
 <!-- ★変更可 サイト説明を入れる -->
 <meta name="description" content="A platform exploring information retrieval, persistent database construction, and creative practice from the perspective of arts informatics.">
 <!-- ★変更可 検索用キーワードを入れる -->
-<meta name="keywords" content="ai arts informatics, information retrieval, persistent database, fine arts, thesaurus, JART, ArtF, 芸術, 絵画, コンピュータ音楽, 芸術情報学, DB構築法, 図書館情報学">
+<meta name="keywords" content="AI, arts informatics, information retrieval, persistent database, fine arts, thesaurus, JART, ArtF, 芸術, 絵画, コンピュータ音楽, 芸術情報学, DB構築法, 図書館情報学">
 <!-- ★変更可 既定のスタイル設定 -->
 <meta http-equiv="default-style" content="rogo">
 <style>
@@ -135,7 +135,7 @@ footer nav {
 
 footer p {
   margin: 0;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 @media (max-width: 768px) {
@@ -190,9 +190,9 @@ body { overflow-wrap: anywhere; }
 img, svg { max-width: 100%; height: auto; }
 
 /* PC(画面幅769px以上):左右の枠を含めた全体の横幅を固定し、中央に置く。
-   幅を変えたいときは、下の 1100px を書き換える */
+   幅を変えたいときは、下の 900px を書き換える */
 @media (min-width: 769px) {
-  body { max-width: 1100px; margin: 0 auto; }
+  body { max-width: 900px; margin: 0 auto; }
 }
 
 /* スマホなど画面幅が狭い場合:左右の枠を上下に切り替え */
@@ -247,19 +247,19 @@ body.print-mode #header {
 <header id="header">
   <!-- スキップボタン（スクリーンリーダー利用者向け案内） -->
   <div>
-    <button class="skip-btn" id="skipBtn" onclick="読み上げを省略する()" aria-label="Screen reader users: Press Enter to disable built-in speech tools. And Helper teach another users press Tab key twice.">
-      Screen reader users: Press Enter to disable built-in speech tools.
-      <span style="color: #ff7f90;">And Helper teach another users press Tab key twice.</span>
-	    </button>
+    <button class="skip-btn" id="skipBtn" onclick="読み上げを省略する()" aria-label="Screen reader users: Press Enter to disable built-in speech. Helpers: press Tab twice.">
+      Screen reader users: Press Enter to disable built-in speech.
+      <span style="color: #ff7f90;">Helpers: press Tab twice.</span>
+    </button>
 	<!-- 右端：スマホ用 ArtNavi QRコード (高精度SVG修正版) -->
-	<a href="[https://hakudou.github.io/artnavi/](https://hakudou.github.io/artnavi/)"
+	<a href="https://hakudou.github.io/artnavi/"
 	   title="Scan with smartphone for Speaking tools"
 	   target="_blank"
 	   rel="noopener"
 	   style="display:inline-block; vertical-align:middle; margin-left:10px;">
 
 	  <svg
-	    xmlns="[http://www.w3.org/2000/svg](http://www.w3.org/2000/svg)"
+	    xmlns="http://www.w3.org/2000/svg"
     viewBox="0 0 82 82"
     width="40"
     height="40"
@@ -282,7 +282,7 @@ body.print-mode #header {
 
   <!-- 操作ボタン・一般向け英文案内 -->
   <h6>
-    <span lang="en">Press the Tab key to read aloud. If you want to follow a link, press the Enter key.</span>
+    <span lang="en" data-speech-bilingual="Press Tab to read aloud, Enter to open a link." data-speech-ja="Tabキーで読み上げ、Enterでリンクを開きます。">Press Tab to read aloud, Enter to open a link. Tabキーで読み上げ、Enterでリンクを開きます。</span>
     <!-- フルスクリーンボタン -->
     <button class="ctrl-btn" id="fullscreenBtn" onclick="全画面を切り替える()" lang="en" aria-label="Full screen button. Press to enlarge or shrink the view.">
       Full Screen
@@ -291,7 +291,7 @@ body.print-mode #header {
   </h6>
   <!-- サイトロゴ・メインナビ -->
   <h1 style="text-align: left;">
-    here: <a href="index.html">ArtNavi アートナビ</a> |  go to: <a href="help/index.html">help ヘルプ</a> | <a href="talkingArtWorld/index.html">talkingArtWorld 芸術を語ろう</a> | <a href="artf/index.html">ArtF</a> | <a href="[https://artnavi.sakura.ne.jp/self.html](https://artnavi.sakura.ne.jp/self.html)">Author 作者(Japanese)</a> | 
+    here: <a href="index.html">ArtNavi アートナビ</a> |  go to: <a href="help/index.html">help ヘルプ</a> | <a href="talkingArtWorld/index.html">talkingArtWorld 芸術を語ろう</a> | <a href="artf/index.html">ArtF</a> | <a href="https://artnavi.sakura.ne.jp/self.html">Author 作者(Japanese)</a> | 
   </h1>
 </header>
 
@@ -301,7 +301,7 @@ body.print-mode #header {
   <div class="left" lang="en">
     <article>
     <p data-speech="ArtNavi is a voice-guided art tool for everyone, including people with visual impairments.">
-"ArtNavi": A voice-guided art tool for everyone, including people with visual impairments</p>
+"ArtNavi": A voice-guided art tool for everyone, including people with visual impairments.</p>
 
       <!-- <ul> <li> Explores 【translation and help】, 【arts informatics】, 【art creation】, 【persistent databases】, and 【energy-efficient AI agent】 architectures.</li>
       <li>An English translation of the original Japanese 【ArtNavi】site (created 〈before 1995〉), newly produced in 〈2026〉.</li> 
@@ -310,7 +310,7 @@ body.print-mode #header {
       As of 〈September 2026〉, "Persistent 【Art Database】 Construction Method: ArtF System" and "About the Author" are currently being updated.</li> -->
 
       <p data-speech="News. The ArtF site is now open. It shows how to greatly reduce AI token use.">News: The ArtF site is now open. Big cut in AI tokens. Here's how!</p>
-      <p data-speech="Released the ArtF method presented at the June and September Art Documentation conferences.">Released the ArtF method presented at the June and September Art Documentation conferences.</p>
+      <p data-speech="Now available: the ArtF method presented at the June and September Art Documentation conferences.">Now available: the ArtF method presented at the June and September Art Documentation conferences.</p>
     <!-- 読み上げ停止ボタン（日本語発声） -->
     <button class="ctrl-btn" id="stopSpeechBtn" onclick="読み上げを停止する()" lang="ja" aria-label="読み上げ,停止します。">
       Stop Reading / 停止
@@ -335,7 +335,7 @@ body.print-mode #header {
       <li>「ユーザビリティ」「芸術情報学」「アート・ワークショップ」「図書館情報学」「著者について」を英訳中</li>
       <li> 現在、「永続的DB構築手法:ArtFシステム」「翻訳方法とヘルプ」「〔著者〕について」あり</li> </ul> -->
       
-      <p data-speech="お知らせです。2026年9月に、Artえふサイトを開設しました。AIのトークン消費を激減させる方法を、6月や9月の〔アートドキュメンテーション学会〕で発表したArtえふ方式を公開しました。">ニュース:〈2026年9月〉「ArtF」サイトを開設。AIの〈トークン消費〉を激減！<br>6月や9月の〔アートドキュメンテーション学会〕で発表したArtF方式を公開</p>
+      <p data-speech="お知らせです。2026年9月に、Artえふサイトを開設しました。6月と9月のアートドキュメンテーション学会で発表した、AIのトークン消費を激減させるArtえふ方式を公開しています。">ニュース:〈2026年9月〉「ArtF」サイトを開設。AIの【トークン消費】を激減！<br>6月と9月の〔アートドキュメンテーション学会〕で発表したArtF方式を公開</p>
    </article>
 
   </div>
@@ -344,20 +344,20 @@ body.print-mode #header {
 <!-- ③ フッター部 -->
 <footer>
   <nav aria-label="Footer navigation">
-    <p lang="en" data-speech="License: Creative Commons Attribution, FUKUDA Hiroatsu, Painter Name Hakudou and Art F.">
-      <a href="[https://creativecommons.org/licenses/by/4.0/legalcode.ja](https://creativecommons.org/licenses/by/4.0/legalcode.ja)" data-speech="Creative Commons Attribution 4.0 License">CC-BY</a>: FUKUDA Hiroatsu (PainterName: Hakudou and ArtF)
+    <p lang="en" data-speech-bilingual="License: Creative Commons Attribution." data-speech-ja="ふくだ ひろあつ。画号、ふくだ はくどう、および、アートエフ。">
+      <a href="https://creativecommons.org/licenses/by/4.0/legalcode.ja" data-speech="Creative Commons Attribution 4.0 License">CC-BY</a>: FUKUDA Hiroatsu <span lang="ja">福田博同</span> (Painter Name: Hakudou and ArtF <span lang="ja">画号：福田伯堂</span>)
     </p>
     <span class="sim-symbol" aria-hidden="true">|</span>
     <p lang="en" data-speech="Created before 1997. Last updated December 2026.">
       <time datetime="1997-04-01">Before 1997</time>
       <span class="sim-symbol" aria-hidden="true"> | </span>
-      Last Updated <time datetime="2026-12-27">Dec 2026</time>
+      Last Updated <time datetime="2026-12-28">Dec 2026</time>
     </p>
     <span class="sim-symbol" aria-hidden="true">|</span>
-    <p lang="en" data-speech="Go to Top, shortcut Alt plus T. Go to Next, Art F, shortcut Alt plus X.">
+    <p lang="en" data-speech="Go to Top, shortcut Alt plus T. Go to Next, help, shortcut Alt plus X.">
       <a href="index.html" target="_top" accesskey="t" data-speech="Go to Top, Alt plus T">go to Top (Alt+t)</a>
       <span class="sim-symbol" aria-hidden="true"> | </span>
-      <a href="help/index.html" accesskey="x" data-speech="Go to Next, Art F, Alt plus X">go to Next (help) (Alt+h)</a>
+      <a href="help/index.html" accesskey="x" data-speech="Go to Next, help, Alt plus X">go to Next (help) (Alt+x)</a>
     </p>
   </nav>
 </footer>
@@ -376,6 +376,7 @@ function SIM記号を装飾する() {
 
     while (文字探索.nextNode()) {
       const ノード = 文字探索.currentNode;
+      SIM記号の正規表現.lastIndex = 0;
       if (SIM記号の正規表現.test(ノード.nodeValue)) {
         置換対象ノード.push(ノード);
       }
@@ -413,6 +414,23 @@ function 要素を読み上げる(要素) {
   setTimeout(() => {
     const 複製 = 要素.cloneNode(true);
     複製.querySelectorAll('.sim-symbol').forEach(記号 => 記号.remove());
+
+    // 2行目案内のみ英語→日本語の順に続けて発声
+    const 二言語英語 = 要素.getAttribute('data-speech-bilingual');
+    const 二言語日本語 = 要素.getAttribute('data-speech-ja');
+    if (二言語英語 && 二言語日本語) {
+      const 英語発話 = new SpeechSynthesisUtterance(二言語英語.trim());
+      英語発話.lang = 'en-US';
+      英語発話.rate = 0.9;
+
+      const 日本語発話 = new SpeechSynthesisUtterance(二言語日本語.trim());
+      日本語発話.lang = 'ja-JP';
+      日本語発話.rate = 0.9;
+
+      speechSynthesis.speak(英語発話);
+      speechSynthesis.speak(日本語発話);
+      return;
+    }
 
     // data-speech(丁寧な読み上げ文)があれば、それを優先して読む
     let 読み上げ文 = 要素.getAttribute('data-speech') || 複製.innerText || 複製.textContent;
